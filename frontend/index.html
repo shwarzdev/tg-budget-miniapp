@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Budget Tracker</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-inner">
+        <h1>Budget Tracker</h1>
+        <div id="month-label" class="month-label"></div>
+      </div>
+      <div class="total-block">
+        <span class="total-label">This month</span>
+        <span id="monthly-total" class="total-amount">$0.00</span>
+      </div>
+    </header>
+
+    <section class="add-form-section">
+      <form id="expense-form">
+        <div class="form-row">
+          <input
+            type="number"
+            id="amount-input"
+            placeholder="Amount"
+            min="0.01"
+            step="0.01"
+            required
+          />
+          <select id="category-input">
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Health">Health</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Bills">Bills</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input
+            type="text"
+            id="note-input"
+            placeholder="Note (optional)"
+            maxlength="100"
+          />
+          <button type="submit" id="add-btn">Add</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="expenses-section">
+      <div id="expenses-list">
+        <div class="loading-state">Loading...</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
